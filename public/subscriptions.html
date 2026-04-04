@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="subscriptions.css" />
+</head>
+<body class="subs-page">
+
+  <header>
+    <div class="header-inner">
+      <div class="header-nav">
+        <a href="/" class="nav-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Sketch &amp; Shop
+        </a>
+        <span class="nav-sep">/</span>
+        <span class="nav-current">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Subscriptions
+        </span>
+      </div>
+      <div class="powered-by">Subscription Cost Tracker</div>
+    </div>
+  </header>
+
+  <div class="subs-layout">
+
+    <!-- ── Stats row ──────────────────────────────────── -->
+    <div class="stats-row" id="statsRow">
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Monthly Spend</div>
+          <div class="stat-value" id="statMonthly">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Annual Spend</div>
+          <div class="stat-value" id="statAnnual">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon--slate">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Active Subscriptions</div>
+          <div class="stat-value" id="statCount">—</div>
+        </div>
+      </div>
+      <div class="stat-card stat-card--savings" id="savingsCard">
+        <div class="stat-icon stat-icon--green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="stat-body">
+          <div class="stat-label">Potential Annual Savings</div>
+          <div class="stat-value stat-value--green" id="statSavings">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Main body ──────────────────────────────────── -->
+    <div class="subs-body">
+
+      <!-- Left: subscription list -->
+      <div class="subs-main">
+        <div class="subs-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Search subscriptions…" />
+          </div>
+          <div class="filter-row">
+            <select id="categoryFilter" class="filter-select">
+              <option value="">All categories</option>
+            </select>
+            <select id="statusFilter" class="filter-select">
+              <option value="active">Active only</option>
+              <option value="all">All</option>
+              <option value="inactive">Inactive</option>
+            </select>
+            <select id="sortSelect" class="filter-select">
+              <option value="name">Sort: Name</option>
+              <option value="cost-desc">Sort: Cost (high)</option>
+              <option value="cost-asc">Sort: Cost (low)</option>
+              <option value="renewal">Sort: Renewal date</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="addBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Subscription
+          </button>
+        </div>
+
+        <!-- Empty state -->
+        <div class="list-empty hidden" id="listEmpty">
+          <div class="empty-icon">💳</div>
+          <h3>No subscriptions yet</h3>
+          <p>Add your first subscription to start tracking costs and finding savings.</p>
+          <button class="btn-primary" id="addBtnEmpty">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add Your First Subscription
+          </button>
+        </div>
+
+        <!-- Subscription cards -->
+        <div class="sub-list" id="subList"></div>
+      </div>
+
+      <!-- Right: insights -->
+      <aside class="subs-insights" id="insightsPanel">
+        <h3 class="insights-title">Insights</h3>
+        <div id="insightsContent">
+          <div class="insight-placeholder">Add subscriptions to see cost insights and savings opportunities.</div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ── Add / Edit Modal ──────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Subscription</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="subForm" class="modal-body" novalidate>
+        <input type="hidden" id="editId" />
+
+        <div class="form-row">
+          <div class="form-group form-group--grow">
+            <label for="fName">Service name <span class="req">*</span></label>
+            <input type="text" id="fName" placeholder="e.g. Figma, Notion, Slack" required />
+          </div>
+          <div class="form-group">
+            <label for="fVendor">Vendor / brand</label>
+            <input type="text" id="fVendor" placeholder="e.g. Figma Inc." />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fCategory">Category <span class="req">*</span></label>
+            <select id="fCategory" required>
+              <option value="">Select…</option>
+              <option>Analytics</option>
+              <option>Communication</option>
+              <option>Design</option>
+              <option>Development</option>
+              <option>Entertainment</option>
+              <option>Finance</option>
+              <option>HR</option>
+              <option>IT / Infrastructure</option>
+              <option>Legal</option>
+              <option>Marketing</option>
+              <option>Productivity</option>
+              <option>Sales / CRM</option>
+              <option>Security</option>
+              <option>Storage</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fBilling">Billing cycle <span class="req">*</span></label>
+            <select id="fBilling" required>
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual</option>
+              <option value="quarterly">Quarterly</option>
+              <option value="weekly">Weekly</option>
+              <option value="one-time">One-time</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fCost">Cost per cycle ($) <span class="req">*</span></label>
+            <input type="number" id="fCost" min="0" step="0.01" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label for="fAnnualCost">
+              Annual plan cost ($)
+              <span class="label-hint">if you switched to annual</span>
+            </label>
+            <input type="number" id="fAnnualCost" min="0" step="0.01" placeholder="0.00" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fRenewal">Next renewal date</label>
+            <input type="date" id="fRenewal" />
+          </div>
+          <div class="form-group form-group--center">
+            <label class="checkbox-label" for="fActive">
+              <input type="checkbox" id="fActive" checked />
+              Active subscription
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="fNotes">Notes</label>
+          <textarea id="fNotes" rows="2" placeholder="Team size, plan name, who uses it…"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveBtn">Save Subscription</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Delete confirm ───────────────────────────────── -->
+  <div class="modal-backdrop hidden" id="deleteBackdrop">
+    <div class="modal modal--sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2>Delete subscription?</h2>
+        <button class="modal-close" id="deleteClose">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-warning">Are you sure you want to delete <strong id="deleteName"></strong>? This cannot be undone.</p>
+        <div class="modal-footer">
+          <button class="btn-secondary" id="deleteCancelBtn">Cancel</button>
+          <button class="btn-danger" id="deleteConfirmBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="subscriptions.js"></script>
+</body>
+</html>
